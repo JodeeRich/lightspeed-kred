@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownTarget, HtmlFormInputWithoutLabel -->
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reward Center</title>
+
+    <link href="https://cdn.socialos.net/static/inspinia/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.socialos.net/static/inspinia/css/animate.css" rel="stylesheet">
+    <link href="https://reward.grab.live/inspinia/html/css/plugins/iCheck/custom.css" rel="stylesheet">
+    <link href="https://cdn.socialos.net/static/inspinia/css/plugins/awesome-bootstrap-checkbox/awesome-bootstrap-checkbox.css"
+          rel="stylesheet">
+
+    <!-- For multi-selector -->`
+    <link href="https://cdn.socialos.net/static/inspinia/css/plugins/chosen/chosen.css" rel="stylesheet">
+
+    <!-- For fancy switches -->
+    <link href="https://cdn.socialos.net/static/inspinia/css/plugins/switchery/switchery.css" rel="stylesheet">
+
+    <!-- Custom CSS settings -->
+    <link href="https://reward.grab.live/inspinia/html/css/style.css" rel="stylesheet">
+    <link href="https://reward.grab.live/inspinia/html/css/signup.css" rel="stylesheet">
+    <link href="https://reward.grab.live/branding/css" rel="stylesheet">
+
+    <link href="https://use.fontawesome.com/releases/v5.0.9/css/all.css" rel="stylesheet">
+    <link href="https://static.socialos.net/inspinia/html/font-awesome-pro/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet"/>
+    <link href="https://static.socialos.net/inspinia/html/crypto/bundle.css" rel="stylesheet">
+    <link href="https://static.socialos.net/engagement/branding/css/app.nftplatform.tech" rel="stylesheet">
+
+    <style type="text/css">
+        .clickable {
+            background-color: #FFFFFF;
+        }
+
+        .clickable:hover, .clickable.green {
+            background-color: #F0E8FF;
+        }
+
+        .clickable.green:hover {
+            background-color: #FAF4FF;
+        }
+
+    </style>
+    <style>
+    </style>
+
+    <!-- Mainly scripts -->
+    <script src="https://cdn.socialos.net/static/inspinia/js/jquery-2.1.1.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-cookie/2.1.3/js.cookie.min.js"></script>
+    <script>
+        $.ajax({
+            url: 'https://login.peoplebrowsr.com/check/dotceo',
+            type: 'GET',
+            data: {
+                client_id: '5334ed7eb7725d5b8c9f03ed'
+            },
+            dataType: 'json',
+            xhrFields: {
+                withCredentials: true
+            },
+            success: function (result) {
+                if (result.code) {
+                    console.log('Setting cookie code:' + result.code);
+                    Cookies.set('code', result.code, {expires: 1, path: ''});
+                    console.log('Check cookie code:' + Cookies.get('code'));
+                    window.location.href = '/account?code=' + result.code;
+                }
+            },
+            error: function (result) {
+                console.log('error: ' + result);
+            },
+            async: false
+        });
+    </script>
+</head>
+
+<body class="fixed-nav top-navigation">
+<!-- Show the nav bar -->
+<div class="navbar-wrapper">
+    <nav id="universal-navbar" class="navbar navbar-fixed-top" role="navigation"
+        data-login=""
+        data-home=""
+        data-title=""
+        data-profile=""
+    ></nav>
+
+    <!-- NavBarLogo:  |  -->
+    <!-- Main content section - we will load tabs here on demand -->
+    <main id="main" class="md-skin wrapper wrapper-content"></main>
+</div>
+<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/async/2.6.1/async.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.9.1/underscore-min.js"></script><script src="https://cdn.socialos.net/static/inspinia/js/bootstrap.min.js"></script>
+
+<!-- Activate signup page -->
+<script>
+    $('#signup').modal({
+        backdrop: 'static',
+        keyboard: false
+    });
+</script>
+
+</body>
+</html>
